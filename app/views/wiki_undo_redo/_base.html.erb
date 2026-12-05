@@ -1,0 +1,14 @@
+<% content_for :header_tags do %>
+  <script>
+    var WikiUndoRedo = {
+      config: {
+        resources: {
+          labelUndo: "<%= l(:wiki_undo_redo_label_undo) %>",
+          labelRedo: "<%= l(:wiki_undo_redo_label_redo) %>",
+        }
+      }
+    }
+  </script>
+  <%= javascript_include_tag "wiki_undo_redo", plugin: "redmine_wiki_undo_redo" %>
+  <%= stylesheet_link_tag "wiki_undo_redo", plugin: "redmine_wiki_undo_redo" %>
+<% end %>

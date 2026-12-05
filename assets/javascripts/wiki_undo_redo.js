@@ -1,7 +1,7 @@
 (() => {
   if (typeof jsToolBar === "undefined") return;
 
-  class WikiHistoryClass {
+  class WikiUndoRedoClass {
     #history = [];
     #historyPos = 1;
     #monitoringTimerId;
@@ -161,7 +161,7 @@
   // Register button and functions to jsToolBar
   const undoButton = {
     type: "button",
-    title: WikiHistory.config.resources.labelUndo,
+    title: WikiUndoRedo.config.resources.labelUndo,
     fn: {
       wiki: function () {},
     },
@@ -169,27 +169,27 @@
 
   const redoButton = {
     type: "button",
-    title: WikiHistory.config.resources.labelRedo,
+    title: WikiUndoRedo.config.resources.labelRedo,
     fn: {
       wiki: function () {},
     },
   };
 
-  // This is the trigger to initialize the wiki-history feature
-  const initWikiHistory = {
-    type: "init_wiki_history",
+  // This is the trigger to initialize the wiki-undo-redo feature
+  const initWikiUndoRedo = {
+    type: "init_wiki_undo_redo",
   };
 
   // Recreate toolbar
   jsToolBar.prototype.elements = {
     undo: undoButton,
     redo: redoButton,
-    init_wiki_history: initWikiHistory,
-    space_wiki_history: {type: 'space'},
+    init_wiki_undo_redo: initWikiUndoRedo,
+    space_wiki_undo_redo: {type: 'space'},
     ...jsToolBar.prototype.elements,
   };
 
-  jsToolBar.prototype.init_wiki_history = function () {
+  jsToolBar.prototype.init_wiki_undo_redo = function () {
     // Set undo icon
     const undoButton = $(this.toolbar)
       .find("button.jstb_undo")
@@ -208,6 +208,6 @@
           .css({ display: "inline-block", transform: "scaleX(-1)" })
       );
 
-    new WikiHistoryClass(this.toolbarBlock, undoButton, redoButton);
+    new WikiUndoRedoClass(this.toolbarBlock, undoButton, redoButton);
   };
 })();
