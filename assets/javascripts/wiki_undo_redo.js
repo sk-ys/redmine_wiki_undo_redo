@@ -190,23 +190,24 @@
   };
 
   jsToolBar.prototype.init_wiki_undo_redo = function () {
-    // Set undo icon
-    const undoButton = $(this.toolbar)
-      .find("button.jstb_undo")
-      .append(
+    const undoButton = $(this.toolbar).find("button.jstb_undo");
+    const redoButton = $(this.toolbar).find("button.jstb_redo");
+
+    if (WikiUndoRedo.config.svgIcons) {
+      undoButton.append($(WikiUndoRedo.config.svgIcons.undo));
+      redoButton.append($(WikiUndoRedo.config.svgIcons.redo));
+    } else {
+      undoButton.append(
         $("<span/>")
           .addClass("ui-icon ui-icon-arrowreturnthick-1-w")
           .css("display", "inline-block")
       );
-
-    // Set redo icon
-    const redoButton = $(this.toolbar)
-      .find("button.jstb_redo")
-      .append(
+      redoButton.append(
         $("<span/>")
           .addClass("ui-icon ui-icon-arrowreturnthick-1-w")
           .css({ display: "inline-block", transform: "scaleX(-1)" })
       );
+    }
 
     new WikiUndoRedoClass(this.toolbarBlock, undoButton, redoButton);
   };

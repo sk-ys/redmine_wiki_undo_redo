@@ -5,7 +5,15 @@
         resources: {
           labelUndo: "<%= l(:wiki_undo_redo_label_undo) %>",
           labelRedo: "<%= l(:wiki_undo_redo_label_redo) %>",
+        },
+<% if (Redmine::VERSION::MAJOR > 6 || (Redmine::VERSION::MAJOR == 6 && Redmine::VERSION::MINOR >= 1)) && respond_to?(:sprite_icon) %>
+        svgIcons: {
+          undo: <%= raw sprite_icon("cancel").to_json %>,
+          redo: <%= raw sprite_icon("move").to_json %>
         }
+<% else %>
+        svgIcons: null
+<% end %>
       }
     }
   </script>
