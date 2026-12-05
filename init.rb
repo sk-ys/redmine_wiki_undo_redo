@@ -1,4 +1,4 @@
-require_dependency File.expand_path('../lib/wiki_history/hooks.rb', __FILE__)
+require_dependency File.expand_path('../lib/wiki_undo_redo/hooks.rb', __FILE__)
 
 Redmine::Plugin.register :redmine_wiki_undo_redo do
   name 'Redmine Wiki Undo/Redo plugin'

@@ -1,4 +1,4 @@
 # English strings go here for Rails i18n
 en:
-  wiki_history_label_undo: Undo
-  wiki_history_label_redo: Redo
+  wiki_undo_redo_label_undo: Undo
+  wiki_undo_redo_label_redo: Redo
