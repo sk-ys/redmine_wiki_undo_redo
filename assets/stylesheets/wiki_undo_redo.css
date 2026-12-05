@@ -1,3 +1,13 @@
 .jstb_undo.disabled, .jstb_redo.disabled {
   opacity: 0.3 !important;
 }
+
+.jstElements button.jstb_undo,
+.jstElements button.jstb_redo {
+  padding: 0;
+}
+
+.jstElements button.jstb_undo svg.icon-svg,
+.jstElements button.jstb_redo svg.icon-svg {
+  stroke-width: 2;
+}
