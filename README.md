@@ -1,4 +1,4 @@
-# Redmine Wiki History
+# Redmine Wiki Undo/Redo
 This is a plugin for Redmine.  
 This plugin adds Undo and Redo buttons to jsToolBar.  
 In addition, it overrides the Ctrl+Z, Ctrl+Y or ⌘+Z, ⌘+Y functionality.  
@@ -18,13 +18,13 @@ Other versions are untested.
     ```
 2. Clone this repository.
     ```
-    git clone https://github.com/sk-ys/redmine_wiki_history.git
+    git clone https://github.com/sk-ys/redmine_wiki_undo_redo.git
     ```
 2. Restart Redmine.
 
 ### When not using git
-1. Download zip file from the [release page](https://github.com/sk-ys/redmine_wiki_history/releases) or the [latest main repository](https://github.com/sk-ys/redmine_wiki_history/archive/refs/heads/main.zip). 
-2. Extract the ZIP file to your Redmine plugin directory. The name of the unzipped directory must be `redmine_wiki_history`.
+1. Download zip file from the [release page](https://github.com/sk-ys/redmine_wiki_undo_redo/releases) or the [latest main repository](https://github.com/sk-ys/redmine_wiki_undo_redo/archive/refs/heads/main.zip).
+2. Extract the ZIP file to your Redmine plugin directory. The name of the unzipped directory must be `redmine_wiki_undo_redo`.
 3. Restart Redmine.
 
 ## Uninstallation
